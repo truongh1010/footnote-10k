@@ -2,3 +2,9 @@
 .env
 data/raw
 labs/
+DECISIONS.md
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
