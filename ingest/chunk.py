@@ -58,11 +58,11 @@ def chunk_document(document: Document, size: int, overlap: int) -> list[Chunk]:
   return chunks
 
 
-docs = load_documents(Path("data/processed"))
-chunks = chunk_document(docs[0], CHUNK_SIZE, CHUNK_OVERLAP)
+# docs = load_documents(Path("data/processed"))
+# chunks = chunk_document(docs[0], CHUNK_SIZE, CHUNK_OVERLAP)
 
-print(len(chunks))
-print(chunks[0].chunk_index, chunks[0].token_count, chunks[0].metadata.source)
-print(chunks[0].text[-200:])
-print("-----")
-print(chunks[1].text[:200])
+# print(len(chunks))
+# print(chunks[0].chunk_index, chunks[0].token_count, chunks[0].metadata.source)
+# print(chunks[0].text[-200:])
+# print("-----")
+# print(chunks[1].text[:200])
