@@ -27,3 +27,7 @@ def embedding_cost(tokens: int) -> float:
   # tokens ÷ 1,000,000 × price per million
   cost = tokens / 1000000 * EMBEDDING_PRICE_PER_MILLION
   return cost
+
+def embed_query(question: str) -> list[float]:
+  response = CLIENT.embeddings.create(model=EMBEDDING_MODEL, input=question)
+  return response.data[0].embedding
