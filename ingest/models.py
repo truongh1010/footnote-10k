@@ -4,6 +4,8 @@ class FilingMetadata(BaseModel):
   model_config = ConfigDict(frozen=True, strict=True)
 
   source: str = Field(min_length=1)
+  fiscal_year: int = Field(gt=0)
+  source_url: str = Field(min_length=1)
 
 class Document(BaseModel):
   model_config = ConfigDict(frozen=True, strict=True)

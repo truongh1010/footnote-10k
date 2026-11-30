@@ -9,11 +9,11 @@ def insert_chunks(conn, chunks: list[Chunk], chunker: str) -> list[int]:
   if not chunks:
     raise ValueError("insert_chunks called with no chunks")
   sql = """
-    insert into chunks (text, source, chunker, chunk_index, token_count)
-    values (%s, %s, %s, %s, %s)
+    insert into chunks (text, source, fiscal_year, source_url, chunker, chunk_index, token_count)
+    values (%s, %s, %s, %s, %s, %s, %s)
     returning id
   """
-  params = [(chunk.text, chunk.metadata.source, chunker, chunk.chunk_index, chunk.token_count) for chunk in chunks]
+  params = [(chunk.text, chunk.metadata.source, chunk.metadata.fiscal_year, chunk.metadata.source_url, chunker, chunk.chunk_index, chunk.token_count) for chunk in chunks]
   with conn.cursor() as cur:
     cur.executemany(sql, params, returning=True)
     ids = []

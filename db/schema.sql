@@ -4,10 +4,12 @@ create table chunks (
   id          bigint generated always as identity primary key,
   text        text not null,
   source      text not null,
+  fiscal_year int not null,
+  source_url  text not null,
   chunker     text not null,
   chunk_index int  not null,
   token_count int  not null,
-  unique (source, chunker, chunk_index)
+  unique (source, fiscal_year, chunker, chunk_index)
 );
 
 create table embeddings (
