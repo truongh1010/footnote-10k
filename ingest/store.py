@@ -11,6 +11,10 @@ def insert_chunks(conn, chunks: list[Chunk], chunker: str) -> list[int]:
   sql = """
     insert into chunks (text, source, fiscal_year, source_url, chunker, chunk_index, token_count)
     values (%s, %s, %s, %s, %s, %s, %s)
+    on conflict (source, fiscal_year, chunker, chunk_index)
+    do update set text = excluded.text,
+              source_url = excluded.source_url,
+              token_count = excluded.token_count
     returning id
   """
   params = [(chunk.text, chunk.metadata.source, chunk.metadata.fiscal_year, chunk.metadata.source_url, chunker, chunk.chunk_index, chunk.token_count) for chunk in chunks]
@@ -31,6 +35,8 @@ def insert_embeddings(conn, chunk_ids: list[int], embeddings: list[list[float]],
   sql = """
   insert into embeddings (chunk_id, model, embedding)
   values (%s, %s, %s)
+  on conflict (chunk_id, model)
+  do update set embedding = excluded.embedding
   """
   params = [(chunk_id, model, np.array(embedding)) for chunk_id, embedding in zip(chunk_ids, embeddings)]    #chunk_ids[i] pairs with embeddings[i]. That's the order guarantee from your docstring.
   with conn.cursor() as cur:
