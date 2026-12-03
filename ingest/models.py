@@ -20,3 +20,13 @@ class Chunk(BaseModel):
   metadata: FilingMetadata
   chunk_index: int = Field(ge=0)
   token_count: int = Field(gt=0)
+
+class Hit(BaseModel):
+  model_config = ConfigDict(frozen=True, strict=True)
+
+  chunk_id: int = Field(ge=1)
+  source: str = Field(min_length=1)
+  fiscal_year: int = Field(gt=0)
+  chunk_index: int = Field(ge=0)
+  text: str = Field(min_length=1)
+  score: float = Field(ge=-1, le=1)
