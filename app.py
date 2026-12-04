@@ -1,13 +1,17 @@
-from pathlib import Path
-from ingest.load import load_documents
-from ingest.chunk import chunk_document, CHUNK_SIZE, CHUNK_OVERLAP
-from ingest.embed import embed_chunks, embedding_cost
+import os
 
-docs = load_documents(Path("data/processed"))
-chunks = chunk_document(docs[0], CHUNK_SIZE, CHUNK_OVERLAP)
+import psycopg
+from fastapi import FastAPI
+from pgvector.psycopg import register_vector
 
-vectors, tokens = embed_chunks(chunks[:3], batch_size=2)   # 2 forces two batches
-print(len(vectors))                       # 3
-print(len(vectors[0]))                    # 1536
-print(tokens, sum(c.token_count for c in chunks[:3]))   # should be close
-print(f"${embedding_cost(tokens):.6f}")
+from ingest.answer import ask
+from ingest.config import CHUNKER
+from ingest.models import AskResponse, AskRequest
+
+app = FastAPI()
+
+@app.post("/ask", response_model=AskResponse)
+def ask_endpoint(request: AskRequest) -> AskResponse:
+  with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+    register_vector(conn)
+    return ask(conn, request.question, CHUNKER)

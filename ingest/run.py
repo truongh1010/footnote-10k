@@ -8,10 +8,9 @@ from ingest.chunk import CHUNK_OVERLAP, CHUNK_SIZE, chunk_document
 from ingest.embed import embed_chunks, BATCH_SIZE
 from ingest.load import load_documents
 from ingest.store import insert_chunks, insert_embeddings
-from ingest.config import EMBEDDING_MODEL
+from ingest.config import EMBEDDING_MODEL, CHUNKER
 from ingest.cost import cost
 
-CHUNKER = "sliding_window_v1"
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "processed"
 

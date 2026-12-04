@@ -1,9 +1,13 @@
 from pathlib import Path
-import re
 
-from ingest.models import Hit, Generation
+from ingest.models import Hit, Generation, AskResponse, Citation
 from ingest.config import ANSWER_MODEL
 from ingest.embed import CLIENT
+from ingest.retrieve import retrieve
+from ingest.cost import cost
+
+import re
+import time
 
 CITATION_PATTERN = r"\[(\d+)\]"
 ABSTAIN_TEXT = "Not in the filings"
@@ -38,3 +42,24 @@ def invalid_citations(cited: set[int], hits: list[Hit]) -> set[int]:
 
 def is_abstention(text: str) -> bool:
   return text.strip() == ABSTAIN_TEXT
+
+def ask(conn, question: str, chunker: str) -> AskResponse:
+  start = time.perf_counter()
+
+  hits = retrieve(conn, question, chunker)
+  gen = generate(build_prompt(question, hits))
+  cited = parse_citations(gen.text)
+
+  citations = [
+    Citation(company=hit.source, chunk_id=hit.chunk_id, passage=hit.text)
+    for hit in hits if hit.chunk_id in cited
+  ]
+
+  latency_ms = int((time.perf_counter() - start) * 1000)
+
+  return AskResponse(
+    answer = gen.text,
+    citations = citations,
+    latency_ms = latency_ms,
+    cost_usd = cost(ANSWER_MODEL, gen.input_tokens, gen.output_tokens)
+  )

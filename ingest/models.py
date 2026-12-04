@@ -37,3 +37,24 @@ class Generation(BaseModel):
   text: str
   input_tokens: int = Field(gt=0)
   output_tokens: int = Field(gt=0)
+
+class Citation(BaseModel):
+  model_config = ConfigDict(frozen=True, strict=True)
+
+  company: str
+  chunk_id: int
+  passage: str
+
+class AskResponse(BaseModel):
+  model_config = ConfigDict(frozen=True, strict=True)
+
+  answer: str
+  citations: list[Citation]
+  latency_ms: int = Field(ge=0)
+  cost_usd: float = Field(ge=0)
+
+
+class AskRequest(BaseModel):
+  model_config = ConfigDict(frozen=True, strict=True)
+  
+  question: str = Field(min_length=1)
