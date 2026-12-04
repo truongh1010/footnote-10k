@@ -1,3 +1,4 @@
 # tokenizer and embedding have to match the embedding model
+# make sure these match models in cost.py for cost computation
 EMBEDDING_MODEL = "text-embedding-3-small"
-EMBEDDING_PRICE_PER_MILLION = 0.02    # USD per 1M tokens, checked 2026-11-03
+ANSWER_MODEL = "gpt-6-luna"

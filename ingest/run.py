@@ -5,10 +5,11 @@ import psycopg
 from pgvector.psycopg import register_vector
 
 from ingest.chunk import CHUNK_OVERLAP, CHUNK_SIZE, chunk_document
-from ingest.embed import embed_chunks, embedding_cost, BATCH_SIZE
+from ingest.embed import embed_chunks, BATCH_SIZE
 from ingest.load import load_documents
 from ingest.store import insert_chunks, insert_embeddings
 from ingest.config import EMBEDDING_MODEL
+from ingest.cost import cost
 
 CHUNKER = "sliding_window_v1"
 
@@ -32,7 +33,7 @@ def main() -> None:
   print(f"Files:          {len(documents)}")
   print(f"Chunks:         {len(chunks)}")
   print(f"Avg chunk size: {average:.1f} tokens")
-  print(f"Embedding cost: ${embedding_cost(total_tokens):.4f} ({total_tokens:,} tokens)")
+  print(f"Embedding cost: ${cost(EMBEDDING_MODEL, total_tokens):.4f} ({total_tokens:,} tokens)")
 
   database_url = os.environ["DATABASE_URL"]
   with psycopg.connect(database_url) as conn:

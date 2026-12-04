@@ -1,7 +1,7 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 
-from ingest.config import EMBEDDING_MODEL, EMBEDDING_PRICE_PER_MILLION
+from ingest.config import EMBEDDING_MODEL
 from ingest.models import Chunk
 
 load_dotenv(override=True)
@@ -22,11 +22,6 @@ def embed_chunks(chunks: list[Chunk], batch_size: int) -> tuple[list[list[float]
     raise ValueError(f"Number of vectors ({len(vectors)}) is not the same as number of chunks ({len(chunks)})")
 
   return vectors, total_tokens
-
-def embedding_cost(tokens: int) -> float:
-  # tokens ÷ 1,000,000 × price per million
-  cost = tokens / 1000000 * EMBEDDING_PRICE_PER_MILLION
-  return cost
 
 def embed_query(question: str) -> list[float]:
   response = CLIENT.embeddings.create(model=EMBEDDING_MODEL, input=question)

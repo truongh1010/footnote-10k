@@ -30,3 +30,10 @@ class Hit(BaseModel):
   chunk_index: int = Field(ge=0)
   text: str = Field(min_length=1)
   score: float = Field(ge=-1, le=1)
+
+class Generation(BaseModel):
+  model_config = ConfigDict(frozen=True, strict=True)
+
+  text: str
+  input_tokens: int = Field(gt=0)
+  output_tokens: int = Field(gt=0)
