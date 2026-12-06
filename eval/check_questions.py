@@ -11,7 +11,7 @@ from ingest.config import CHUNKER
 load_dotenv()
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "processed"
-QUESTIONS_PATH = Path(__file__).parent /"questions.jsonl"
+QUESTIONS_PATH = Path(__file__).parent /"questions_v1.jsonl"
 
 def main() -> None:
   lines = QUESTIONS_PATH.read_text(encoding="utf-8").splitlines()
